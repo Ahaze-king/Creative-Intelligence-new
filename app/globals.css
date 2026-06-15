@@ -1,27 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    @apply bg-surface text-gray-800 font-sans;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .card {
+    @apply bg-white rounded-lg border border-gray-200 shadow-card;
+  }
+
+  .card-dark {
+    @apply bg-surface-dark-card rounded-lg border border-surface-dark-border;
+  }
+
+  .btn-primary {
+    @apply bg-brand-500 hover:bg-brand-600 text-white font-medium px-4 py-2 rounded-lg text-sm transition-colors duration-150;
+  }
+
+  .btn-ai {
+    @apply text-white font-medium px-4 py-2 rounded-lg text-sm transition-all duration-150 shadow-ai;
+    background: linear-gradient(62.77deg, #e7a0f8 0%, #b57fd8 45%, #7446e7 100%);
+  }
+  .btn-ai:hover {
+    background: linear-gradient(62.77deg, #d98ef0 0%, #a46ece 45%, #5c35c4 100%);
+  }
+
+  .btn-ghost {
+    @apply bg-transparent hover:bg-gray-100 text-gray-600 font-medium px-3 py-1.5 rounded-lg text-sm transition-colors duration-150 border border-gray-200;
+  }
+
+  .score-high {
+    @apply bg-score-high-bg text-score-high;
+  }
+
+  .score-mid {
+    @apply bg-score-mid-bg text-score-mid;
+  }
+
+  .score-low {
+    @apply bg-score-low-bg text-score-low;
+  }
+
+  .metric-tile {
+    @apply bg-white rounded-lg border border-gray-200 p-4;
+  }
+
+  .tag-chip {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .select-field {
+    @apply bg-white border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent appearance-none cursor-pointer;
+  }
+
+  .select-field-dark {
+    @apply bg-surface-dark-card border border-surface-dark-border rounded-lg px-3 py-1.5 text-sm text-gray-300 focus:outline-none focus:ring-2 focus:ring-ai-500 focus:border-transparent appearance-none cursor-pointer;
+  }
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .ai-gradient-text {
+    background: linear-gradient(62.77deg, #e7a0f8 0%, #b57fd8 45%, #7446e7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .ai-border {
+    @apply border border-ai-500/30;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #D1D5DB transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: #D1D5DB;
+    border-radius: 9999px;
   }
 }
